@@ -119,7 +119,7 @@ EOT
         contains(["Allow", "Deny"], v.action)
       )
     ])
-    error_message = "must be one of: Allow, Deny"
+    error_message = "must be one of: \"Allow\", \"Deny\""
   }
   validation {
     condition = alltrue([
@@ -135,7 +135,7 @@ EOT
         alltrue([for item in v.rule : (alltrue([for x in item.protocols : contains(["Any", "ICMP", "TCP", "UDP"], x)]))])
       )
     ])
-    error_message = "must be one of: Any, ICMP, TCP, UDP"
+    error_message = "must be one of: \"Any\", \"ICMP\", \"TCP\", \"UDP\""
   }
 }
 
